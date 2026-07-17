@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy Policy for TextGrab, an offline-first OCR text extraction and scan history manager app.">
+  <meta name="theme-color" content="#6750A4">
+  <title>Privacy Policy | TextGrab</title>
+  <style>
+    :root {
+      --ink: #1D1B20;
+      --muted: #49454F;
+      --primary: #6750A4;       /* TextGrab Purple Accent */
+      --primary-dark: #4F378B;
+      --accent: #1F75FE;        /* Tech Blue Accent */
+      --surface: rgba(255, 255, 255, .90);
+      --line: rgba(29, 27, 32, .08);
+      --shadow: 0 24px 70px rgba(29, 27, 32, .12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.72;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(103, 80, 164, .12), transparent 30rem),
+        radial-gradient(circle at 88% 2%, rgba(31, 117, 254, .10), transparent 28rem),
+        linear-gradient(145deg, #FEF7FF 0%, #F3EDF7 52%, #EADDFF 100%);
+      min-height: 100vh;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      border-radius: 50%;
+      filter: blur(8px);
+      opacity: .6;
+    }
+
+    body::before {
+      width: 18rem;
+      height: 18rem;
+      top: 18%;
+      left: -8rem;
+      background: rgba(103, 80, 164, .06);
+    }
+
+    body::after {
+      width: 21rem;
+      height: 21rem;
+      right: -9rem;
+      bottom: 5%;
+      background: rgba(31, 117, 254, .05);
+    }
+
+    a { color: var(--primary); }
+    a:hover { text-decoration-thickness: 2px; }
+
+    .shell {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 42px 0 64px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 6vw, 62px);
+      border: 1px solid rgba(255, 255, 255, .8);
+      border-radius: 34px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, .92), rgba(255, 255, 255, .7));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      right: -90px;
+      top: -110px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(103, 80, 164, .15), rgba(31, 117, 254, .12));
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      font-size: .83rem;
+      color: var(--primary-dark);
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      color: white;
+      background: linear-gradient(135deg, var(--primary-dark), #1c1b1f);
+      box-shadow: 0 14px 30px rgba(103, 80, 164, .25);
+    }
+
+    .logo svg { width: 26px; height: 26px; }
+
+    h1 {
+      max-width: 760px;
+      margin: 26px 0 12px;
+      font-size: clamp(2.35rem, 7vw, 4.2rem);
+      line-height: .98;
+      letter-spacing: -.055em;
+    }
+
+    .lead {
+      max-width: 770px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.1vw, 1.22rem);
+    }
+
+    .meta-row,
+    .actions,
+    .privacy-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .meta-row { margin-top: 24px; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: rgba(103, 80, 164, .09);
+      color: var(--primary-dark);
+      border: 1px solid rgba(103, 80, 164, .12);
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .tag .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 5px rgba(31, 117, 254, .12);
+    }
+
+    .actions { margin-top: 30px; }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 0 17px;
+      border-radius: 14px;
+      font: inherit;
+      font-weight: 800;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary-dark), #1c1b1f);
+      box-shadow: 0 13px 28px rgba(103, 80, 164, .22);
+    }
+    .btn-secondary {
+      color: var(--ink);
+      background: rgba(255, 255, 255, .75);
+      border: 1px solid var(--line);
+    }
+
+    .privacy-pills {
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .privacy-pills li {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .62);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: .86rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 24px;
+      margin-top: 26px;
+      align-items: start;
+    }
+
+    .toc,
+    .content {
+      border: 1px solid rgba(255, 255, 255, .85);
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 18px 50px rgba(103, 80, 164, .06);
+    }
+
+    .toc {
+      position: sticky;
+      top: 18px;
+      border-radius: 24px;
+      padding: 22px;
+    }
+
+    .toc h2 {
+      margin: 0 0 12px;
+      font-size: .92rem;
+      color: var(--muted);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .toc a {
+      display: block;
+      padding: 9px 10px;
+      margin: 2px 0;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: .91rem;
+    }
+
+    .toc a:hover,
+    .toc a:focus-visible {
+      color: var(--primary);
+      background: rgba(103, 80, 164, .08);
+      outline: none;
+    }
+
+    .content {
+      border-radius: 28px;
+      padding: clamp(24px, 5vw, 52px);
+    }
+
+    .intro-callout {
+      margin-bottom: 34px;
+      padding: 21px 22px;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 16px 16px 0;
+      background: linear-gradient(90deg, rgba(103, 80, 164, .08), rgba(255, 255, 255, .35));
+      color: var(--primary-dark);
+    }
+
+    section {
+      scroll-margin-top: 24px;
+      padding: 10px 0 28px;
+    }
+
+    section + section {
+      border-top: 1px solid var(--line);
+      padding-top: 34px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .number {
+      flex: 0 0 auto;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: white;
+      font-size: .9rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--primary-dark), #1c1b1f);
+      box-shadow: 0 10px 22px rgba(103, 80, 164, .15);
+    }
+
+    h2.section-title {
+      margin: 3px 0 0;
+      font-size: clamp(1.25rem, 3vw, 1.62rem);
+      line-height: 1.25;
+      letter-spacing: -.02em;
+    }
+
+    p { margin: 0 0 15px; }
+
+    ul {
+      margin: 10px 0 15px;
+      padding-left: 1.2rem;
+    }
+
+    li { margin: 8px 0; }
+    strong { color: var(--primary-dark); }
+
+    .contact-card {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 15px;
+      padding: 21px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(103, 80, 164, .08), rgba(29, 27, 32, .04));
+      border: 1px solid rgba(103, 80, 164, .1);
+    }
+
+    .contact-card a {
+      font-weight: 900;
+      word-break: break-word;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 16px 0;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 20px);
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: #1c1b1f;
+      color: #fff;
+      font-weight: 700;
+      font-size: .9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: .2s ease;
+      box-shadow: 0 15px 35px rgba(0,0,0,.18);
+    }
+
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 820px) {
+      .shell { width: min(100% - 20px, 760px); padding-top: 10px; }
+      .hero { border-radius: 24px; }
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; }
+      .toc nav { columns: 2; }
+    }
+
+    @media (max-width: 560px) {
+      .toc nav { columns: 1; }
+      .btn { width: 100%; }
+      .contact-card { align-items: flex-start; }
+    }
+
+    @media print {
+      body { background: white; color: #111; }
+      body::before, body::after, .toc, .actions, .toast { display: none !important; }
+      .shell { width: 100%; padding: 0; }
+      .hero, .content { box-shadow: none; border: 0; background: white; padding: 20px 0; }
+      .layout { display: block; margin: 0; }
+      .hero::after { display: none; }
+      section { break-inside: avoid; }
+      a { color: inherit; text-decoration: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <!-- Customized SVG matching the camera framework for TextGrab -->
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 3H15L17 5H21C22.1 5 23 5.9 23 7V19C23 20.1 22.1 21 21 21H3C1.9 21 1 20.1 1 19V7C1 5.9 1.9 5 3 5H7L9 3Z" stroke="#6750A4" stroke-width="2"/>
+            <circle cx="12" cy="13" r="4" fill="#1F75FE"/>
+          </svg>
+        </span>
+        TextGrab
+      </div>
+
+      <h1>Privacy Policy</h1>
+      <p class="lead">Our blueprint for how TextGrab respects your data privacy. Secure, offline-first on-device text extraction, scan history, and document management with zero server tracking.</p>
+
+      <div class="meta-row">
+        <span class="tag"><span class="dot"></span> Last updated: July 16, 2026</span>
+        <span class="tag">100% On-Device OCR</span>
+        <span class="tag">Fully Offline-First</span>
+      </div>
+
+      <ul class="privacy-pills" aria-label="Privacy highlights">
+        <li>Zero Cloud Processing</li>
+        <li>No Analytical Trackers</li>
+        <li>Local SQLite Database</li>
+        <li>On-Device ML Kit</li>
+      </ul>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="shareButton" type="button" aria-label="Share this privacy policy">
+          Share policy
+        </button>
+        <button class="btn btn-secondary" type="button" onclick="window.print()">
+          Print or save PDF
+        </button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="toc" aria-label="Table of contents">
+        <h2>Contents</h2>
+        <nav>
+          <a href="#commitment">1. Commitment</a>
+          <a href="#collection">2. Information &amp; Use</a>
+          <a href="#storage">3. Data Storage</a>
+          <a href="#third-party">4. Third-Party Services</a>
+          <a href="#contact">5. Contact Us</a>
+        </nav>
+      </aside>
+
+      <article class="content">
+        <div class="intro-callout">
+          Thank you for choosing <strong>TextGrab</strong> ("the App"). We are committed to protecting your personal privacy by keeping your scanned documents, pictures, and extracted text locked entirely to your local device without any remote server transmission.
+        </div>
+
+        <section id="commitment">
+          <div class="section-heading"><span class="number">1</span><h2 class="section-title">Our Commitment to Your Privacy</h2></div>
+          <p>TextGrab is built from the ground up to respect your privacy. The application is designed to function as an offline-first tool, ensuring that your scanned documents, pictures, and extracted text remain entirely private and under your control.</p>
+        </section>
+
+        <section id="collection">
+          <div class="section-heading"><span class="number">2</span><h2 class="section-title">Information Collection and Use</h2></div>
+          <p>The App operates securely on-device, running text extraction services and storing file configurations locally:</p>
+          <ul>
+            <li><strong>On-Device Processing (OCR):</strong> TextGrab utilizes on-device Optical Character Recognition (OCR) engines. All text extraction and document rendering are processed locally on your physical device. We do not upload, stream, or transmit your images, PDFs, or extracted text to external servers.</li>
+            <li><strong>No Personal Data Collection:</strong> We do not collect, store, or share any personally identifiable information (PII), contact lists, location data, or device identifiers.</li>
+            <li><strong>Media and Files Access:</strong> The application requests system permissions to access your Camera and Storage solely to allow you to snap photos of documents or import files (images/PDFs) for processing. These files are processed locally and are never transmitted to us or any third parties.</li>
+          </ul>
+        </section>
+
+        <section id="storage">
+          <div class="section-heading"><span class="number">3</span><h2 class="section-title">Data Storage</h2></div>
+          <p>To provide offline accessibility and robust data recovery options, your structured local profiles use device-bound parameters:</p>
+          <ul>
+            <li><strong>Local SQLite Database:</strong> All of your scan history, custom folders, and digitized texts are saved in a secured local database (Room SQLite) on your own device.</li>
+            <li><strong>Data Lifecycle:</strong> Uninstalling the application will delete this local database and all saved scans permanently.</li>
+          </ul>
+        </section>
+
+        <section id="third-party">
+          <div class="section-heading"><span class="number">4</span><h2 class="section-title">Third-Party Services</h2></div>
+          <p>We keep your workspace safe from tracking. To maintain absolute device-bound integrity:</p>
+          <ul>
+            <li>TextGrab does not integrate with third-party tracking libraries, analytics SDKs, or ad networks that monitor your activity.</li>
+          </ul>
+        </section>
+
+        <section id="contact">
+          <div class="section-heading"><span class="number">5</span><h2 class="section-title">Contact Us</h2></div>
+          <p>If you have any questions or feedback regarding our privacy practices, feel free to reach out to our team at your support email:</p>
+          <div class="contact-card">
+            <span>Official Email Support Desk:</span>
+            <a href="mailto:support@example.com">support@example.com</a>
+          </div>
+        </section>
+      </article>
+    </div>
+
+    <footer>
+      © <span id="year">2026</span> TextGrab. 100% offline, secure local OCR and document management.
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Link copied</div>
+
+  <script>
+    const shareButton = document.getElementById('shareButton');
+    const toast = document.getElementById('toast');
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      window.setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    shareButton.addEventListener('click', async () => {
+      const data = {
+        title: 'TextGrab Privacy Policy',
+        text: 'Read the secure, offline-first Privacy Policy for TextGrab.',
+        url: window.location.href
+      };
+
+      try {
+        if (navigator.share) {
+          await navigator.share(data);
+        } else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(window.location.href);
+          showToast('Link copied to clipboard');
+        } else {
+          showToast('Copy the URL from your browser');
+        }
+      } catch (error) {
+        if (error && error.name !== 'AbortError') {
+          showToast('Unable to share automatically');
+        }
+      }
+    });
+  </script>
+</body>
+</html>
